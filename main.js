@@ -293,17 +293,28 @@ function createPanel(name) {
   win.on('resize', persistBounds);
   win.on('move', persistBounds);
 
-  // 拖动主窗口时，播放列表窗口按固定相对偏移同步移动
+  // 拖动主窗口时，播放列表按固定相对偏移同步移动，并将两个窗口一起提到前端
   if (name === 'main') {
     let last = win.getBounds();
-    win.on('show', () => { last = win.getBounds(); });
-    win.on('restore', () => { last = win.getBounds(); });
+    let lastMoveTs = 0;
+    const bringPairToFront = () => {
+      const pl = windows.playlist;
+      if (!pl || pl.isDestroyed() || !pl.isVisible()) return;
+      pl.moveTop();
+      if (!win.isDestroyed()) win.moveTop();
+    };
+    win.on('show', () => { last = win.getBounds(); bringPairToFront(); });
+    win.on('focus', bringPairToFront);
+    win.on('restore', () => { last = win.getBounds(); bringPairToFront(); });
     win.on('move', () => {
       const cur = win.getBounds();
       const dx = cur.x - last.x, dy = cur.y - last.y;
       last = cur;
       const pl = windows.playlist;
       if (!dx && !dy) return;
+      const now = Date.now();
+      if (now - lastMoveTs > 350) bringPairToFront();
+      lastMoveTs = now;
       if (!pl || pl.isDestroyed() || !pl.isVisible() || win.isMaximized() || win.isMinimized()) return;
       const b = pl.getBounds();
       pl.setPosition(b.x + dx, b.y + dy);
