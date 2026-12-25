@@ -1,0 +1,200 @@
+/* 千千静听 · 七彩主题配色 */
+:root,
+[data-theme="blue"] {
+  --t-name: "经典蓝";
+  --t-dark: #123d7a;
+  --t-mid: #2d72c4;
+  --t-light: #a6d0ff;
+  --t-frame-top: #f7fbff;
+  --t-frame-mid: #d2e3f8;
+  --t-frame-bottom: #9ab9e0;
+  --t-frame-border: #244f89;
+  --t-accent: #2f7fe0;
+  --t-accent-deep: #1755ab;
+  --t-accent-soft: #dcecff;
+  --t-lcd-bg: #04172d;
+  --t-lcd-bg2: #0a345c;
+  --t-lcd-glow: #7be9ff;
+  --t-lcd-bar1: #5cf2ff;
+  --t-lcd-bar2: #127cd0;
+  --t-lcd-peak: #e8ffff;
+  --t-lyric-bg1: #0c2e5c;
+  --t-lyric-bg2: #031229;
+  --t-lyric-active: #ffe36b;
+  --t-lyric-other: #9cc4ef;
+  --t-sel1: #3b82dc;
+  --t-sel2: #1b5bb7;
+  --t-swatch: #2f7fe0;
+}
+
+[data-theme="red"] {
+  --t-name: "烈焰红";
+  --t-dark: #7c111f;
+  --t-mid: #c82c3c;
+  --t-light: #ffb3b8;
+  --t-frame-top: #fff7f8;
+  --t-frame-mid: #f8d8dc;
+  --t-frame-bottom: #e0a1aa;
+  --t-frame-border: #7e1f2b;
+  --t-accent: #dc3b4c;
+  --t-accent-deep: #a51c2b;
+  --t-accent-soft: #ffe0e3;
+  --t-lcd-bg: #2a050b;
+  --t-lcd-bg2: #5e0f1b;
+  --t-lcd-glow: #ff9aa6;
+  --t-lcd-bar1: #ff7a87;
+  --t-lcd-bar2: #b81d32;
+  --t-lcd-peak: #fff0f1;
+  --t-lyric-bg1: #5c1120;
+  --t-lyric-bg2: #24050c;
+  --t-lyric-active: #ffe07a;
+  --t-lyric-other: #f0b3bb;
+  --t-sel1: #e05260;
+  --t-sel2: #b32738;
+  --t-swatch: #d93848;
+}
+
+[data-theme="orange"] {
+  --t-name: "阳光橙";
+  --t-dark: #8c3d0b;
+  --t-mid: #df761c;
+  --t-light: #ffd3a3;
+  --t-frame-top: #fffbf5;
+  --t-frame-mid: #fbe3c7;
+  --t-frame-bottom: #e6b985;
+  --t-frame-border: #8e4d16;
+  --t-accent: #e88424;
+  --t-accent-deep: #b95c10;
+  --t-accent-soft: #ffecd8;
+  --t-lcd-bg: #291304;
+  --t-lcd-bg2: #5e2c08;
+  --t-lcd-glow: #ffc078;
+  --t-lcd-bar1: #ffb14d;
+  --t-lcd-bar2: #c86112;
+  --t-lcd-peak: #fff4e2;
+  --t-lyric-bg1: #5f2c0a;
+  --t-lyric-bg2: #251004;
+  --t-lyric-active: #fff08a;
+  --t-lyric-other: #f5cba0;
+  --t-sel1: #f0933c;
+  --t-sel2: #c96a17;
+  --t-swatch: #e88424;
+}
+
+[data-theme="yellow"] {
+  --t-name: "柠檬黄";
+  --t-dark: #7a5f08;
+  --t-mid: #cba51a;
+  --t-light: #fff0ab;
+  --t-frame-top: #fffdf2;
+  --t-frame-mid: #f9efc6;
+  --t-frame-bottom: #dfcc8b;
+  --t-frame-border: #7c6415;
+  --t-accent: #d2ae21;
+  --t-accent-deep: #a3830d;
+  --t-accent-soft: #fff6d4;
+  --t-lcd-bg: #262005;
+  --t-lcd-bg2: #524410;
+  --t-lcd-glow: #ffe97a;
+  --t-lcd-bar1: #ffe45e;
+  --t-lcd-bar2: #b89413;
+  --t-lcd-peak: #fffbe6;
+  --t-lyric-bg1: #5b4a0d;
+  --t-lyric-bg2: #221c04;
+  --t-lyric-active: #ffffff;
+  --t-lyric-other: #e8db9e;
+  --t-sel1: #e3be38;
+  --t-sel2: #b69215;
+  --t-swatch: #e5c02d;
+}
+
+[data-theme="green"] {
+  --t-name: "青草绿";
+  --t-dark: #124e28;
+  --t-mid: #2a9a55;
+  --t-light: #a8eec0;
+  --t-frame-top: #f5fff8;
+  --t-frame-mid: #d4f2df;
+  --t-frame-bottom: #9cd6b1;
+  --t-frame-border: #1f6a3b;
+  --t-accent: #2fa45e;
+  --t-accent-deep: #1c7a42;
+  --t-accent-soft: #dcf7e6;
+  --t-lcd-bg: #041e10;
+  --t-lcd-bg2: #0a4b2b;
+  --t-lcd-glow: #7effb0;
+  --t-lcd-bar1: #64f59c;
+  --t-lcd-bar2: #158447;
+  --t-lcd-peak: #e9fff0;
+  --t-lyric-bg1: #0d4a2a;
+  --t-lyric-bg2: #03180d;
+  --t-lyric-active: #ffe878;
+  --t-lyric-other: #a4dfbc;
+  --t-sel1: #3cb56d;
+  --t-sel2: #1f8b4d;
+  --t-swatch: #32ab62;
+}
+
+[data-theme="cyan"] {
+  --t-name: "碧海青";
+  --t-dark: #0b4a58;
+  --t-mid: #1595a8;
+  --t-light: #a4eef5;
+  --t-frame-top: #f3feff;
+  --t-frame-mid: #cdeef2;
+  --t-frame-bottom: #92cfd8;
+  --t-frame-border: #14606e;
+  --t-accent: #16a0b4;
+  --t-accent-deep: #0c7688;
+  --t-accent-soft: #d9f6f9;
+  --t-lcd-bg: #031d23;
+  --t-lcd-bg2: #084a56;
+  --t-lcd-glow: #7cf7ff;
+  --t-lcd-bar1: #5ef0ff;
+  --t-lcd-bar2: #0d8da3;
+  --t-lcd-peak: #e8ffff;
+  --t-lyric-bg1: #0a4b57;
+  --t-lyric-bg2: #03191e;
+  --t-lyric-active: #ffe875;
+  --t-lyric-other: #9ae2eb;
+  --t-sel1: #2bb6c9;
+  --t-sel2: #128da0;
+  --t-swatch: #18a6b8;
+}
+
+[data-theme="purple"] {
+  --t-name: "梦幻紫";
+  --t-dark: #4b1c7c;
+  --t-mid: #8b45cb;
+  --t-light: #dfb8ff;
+  --t-frame-top: #fcf8ff;
+  --t-frame-mid: #e6d4f8;
+  --t-frame-bottom: #c0a1e2;
+  --t-frame-border: #5a2b92;
+  --t-accent: #9450d6;
+  --t-accent-deep: #6b31ab;
+  --t-accent-soft: #efe2ff;
+  --t-lcd-bg: #160827;
+  --t-lcd-bg2: #3d1866;
+  --t-lcd-glow: #dca4ff;
+  --t-lcd-bar1: #d189ff;
+  --t-lcd-bar2: #7e35c2;
+  --t-lcd-peak: #f8ecff;
+  --t-lyric-bg1: #411a6c;
+  --t-lyric-bg2: #160728;
+  --t-lyric-active: #ffe47a;
+  --t-lyric-other: #d7b7f5;
+  --t-sel1: #a363e0;
+  --t-sel2: #7a3cbb;
+  --t-swatch: #9450d6;
+}
+
+.theme-swatches { display: flex; gap: 3px; align-items: center; flex: 0 0 auto; }
+.theme-swatch {
+  width: 12px; height: 12px; border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, .45);
+  box-shadow: inset 0 1px 2px rgba(255,255,255,.8), 0 1px 1px rgba(255,255,255,.5);
+  cursor: pointer; padding: 0; transition: transform .12s;
+}
+.theme-swatch:hover { transform: scale(1.22); }
+.theme-swatch.active { outline: 2px solid #fff; outline-offset: 1px; }

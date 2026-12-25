@@ -1,0 +1,65 @@
+{
+  "name": "ttplayer-classic",
+  "productName": "千千静听",
+  "version": "6.0.2",
+  "description": "千千静听经典皮肤复刻版音乐播放器 - 支持七彩主题、歌词秀、均衡器与音乐文件管理",
+  "main": "main.js",
+  "author": "TTPlayer Classic",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "icons": "python scripts/gen_icons.py",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "dependencies": {
+    "iconv-lite": "^0.6.3",
+    "music-metadata": "7.14.0"
+  },
+  "devDependencies": {
+    "electron": "35.7.5",
+    "electron-builder": "26.0.12"
+  },
+  "build": {
+    "appId": "com.ttplayer.classic",
+    "productName": "千千静听",
+    "copyright": "Copyright © 2026 千千静听复刻版",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "build/assets/**/*",
+      "package.json"
+    ],
+    "extraMetadata": {
+      "main": "main.js"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "千千静听_经典复刻版_${version}_安装包.${ext}",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "千千静听",
+      "installerLanguages": ["zh_CN", "en_US"],
+      "language": "2052",
+      "deleteAppDataOnUninstall": false,
+      "include": "installer/associations.nsh"
+    },
+    "asar": true,
+    "asarUnpack": ["build/assets/**/*"]
+  }
+}

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="blue">
+<head>
+<meta charset="UTF-8">
+<title>音乐文件管理</title>
+<link rel="stylesheet" href="../css/themes.css">
+<link rel="stylesheet" href="../css/base.css">
+</head>
+<body>
+<div id="win-root">
+  <section class="panel">
+    <div class="panel-inner">
+      <div class="panel-titlebar">
+        <img class="tb-icon panel-icon" src="../../build/assets/theme-blue.png" alt="">
+        <span class="tb-title">音乐文件管理</span>
+        <div class="win-btns">
+          <button class="win-btn" data-win="minimize" title="最小化">_</button>
+          <button class="win-btn close" data-win="close" title="关闭">×</button>
+        </div>
+      </div>
+      <div class="manager-body">
+        <div class="mgr-section">
+          <h4>本地音乐目录</h4>
+          <div class="mgr-info">安装后可将常用音乐文件夹加入媒体库，自动扫描并管理歌曲与同名歌词。</div>
+          <div class="mgr-row">
+            <button class="tt-btn" id="mgr-add-folder">+ 添加目录</button>
+            <button class="tt-btn" id="mgr-scan">重新扫描</button>
+            <button class="tt-btn" id="mgr-clear-folders">清空目录</button>
+          </div>
+          <div class="folder-chips" id="mgr-folders" style="margin-top:5px"></div>
+        </div>
+        <div class="mgr-section">
+          <h4>整理音乐文件</h4>
+          <div class="mgr-info">按「艺术家 \ 专辑 \ 序号-标题」复制歌曲及歌词到指定目录，不改动原文件。</div>
+          <div class="mgr-row">
+            <button class="tt-btn" id="mgr-organize-lib">整理媒体库全部歌曲</button>
+            <button class="tt-btn" id="mgr-organize-queue">整理播放列表</button>
+          </div>
+          <div class="mgr-status" id="mgr-status"></div>
+        </div>
+        <div class="mgr-section">
+          <h4>文件关联与音乐图标</h4>
+          <div class="mgr-info">为 MP3 / FLAC / WAV / M4A / OGG / APE / LRC 生成专属图标并关联到千千静听，双击即可播放。</div>
+          <div class="mgr-row">
+            <button class="tt-btn" id="mgr-assoc">一键关联音频格式</button>
+            <button class="tt-btn" id="mgr-icon-cache">打开图标缓存目录</button>
+          </div>
+          <div class="mgr-icon-grid" id="mgr-icon-grid"></div>
+          <div class="mgr-status" id="mgr-assoc-status"></div>
+        </div>
+        <div class="mgr-section">
+          <h4>关于皮肤</h4>
+          <div class="mgr-info">点击主窗口底部红、橙、黄、绿、青、蓝、紫七彩主题按钮实时换肤；托盘图标与曲目图标会同步更新。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="../js/common.js"></script>
+<script src="../js/manager-window.js"></script>
+</body>
+</html>

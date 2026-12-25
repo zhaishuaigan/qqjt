@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="blue">
+<head>
+<meta charset="UTF-8">
+<title>播放列表</title>
+<link rel="stylesheet" href="../css/themes.css">
+<link rel="stylesheet" href="../css/base.css">
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-add" viewBox="0 0 24 24"><path d="M10 4h4v6h6v4h-6v6h-4v-6H4v-4h6z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M2 5h7l2 2h11v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5zm1 5v10h18v-9H3z"/></symbol>
+  <symbol id="i-del" viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7zm3-3h6l1 2H8l1-2zM4 6h16v2H4z"/></symbol>
+</svg>
+<div id="win-root">
+  <section class="panel">
+    <div class="panel-inner">
+      <div class="panel-titlebar">
+        <img class="tb-icon panel-icon" src="../../build/assets/theme-blue.png" alt="">
+        <span class="tb-title" id="playlist-title">播放列表</span>
+        <div class="win-btns">
+          <button class="win-btn" data-win="minimize" title="最小化">_</button>
+          <button class="win-btn close" data-win="close" title="关闭">×</button>
+        </div>
+      </div>
+      <div class="list-toolbar">
+        <button class="tt-btn" id="pl-add" title="添加音乐文件"><svg><use href="#i-add"/></svg>添加</button>
+        <button class="tt-btn" id="pl-folder" title="添加文件夹"><svg><use href="#i-folder"/></svg>目录</button>
+        <button class="tt-btn" id="pl-del" title="移除所选"><svg><use href="#i-del"/></svg>移除</button>
+        <button class="tt-btn" id="pl-clear" title="清空列表">清空</button>
+        <button class="tt-btn" id="pl-sort" title="按标题排序">排序</button>
+        <input class="search-input" id="pl-search" type="text" placeholder="查找歌曲..." title="筛选歌曲">
+      </div>
+      <div class="tabs-row">
+        <button class="tab active" data-listtab="playlist">播放列表</button>
+        <button class="tab" data-listtab="library">媒体库</button>
+        <span class="tabs-spacer"></span>
+        <button class="tt-btn" id="pl-manager" title="打开音乐文件管理">文件管理</button>
+      </div>
+      <div id="library-bar" class="library-bar" style="display:none">
+        <div class="row">
+          <button class="tt-btn" id="lib-add-folder">+ 添加音乐文件夹</button>
+          <button class="tt-btn" id="lib-refresh">刷新媒体库</button>
+          <button class="tt-btn" id="lib-organize">整理到规范目录</button>
+        </div>
+        <div class="folder-chips" id="lib-folders"></div>
+        <div class="hint" id="lib-hint">点击「添加音乐文件夹」导入并管理本地音乐文件</div>
+      </div>
+      <div class="col-header" id="col-header">
+        <div class="col-idx" data-sort="idx">#</div>
+        <div class="col-title" data-sort="title">文件名 / 标题<span class="sort-arrow"></span></div>
+        <div class="col-artist" data-sort="artist">艺术家</div>
+        <div class="col-dur" data-sort="duration">时长</div>
+        <div class="col-size" data-sort="size">大小</div>
+      </div>
+      <div class="song-list" id="song-list"></div>
+      <div class="list-status">
+        <span id="list-count">共 0 首歌曲</span>
+        <span id="list-selected"></span>
+        <span class="spacer"></span>
+        <span id="list-total-time">00:00:00</span>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="ctx-menu" id="ctx-menu"></div>
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal">
+    <div class="modal-inner">
+      <div class="panel-titlebar">
+        <img class="tb-icon panel-icon" src="../../build/assets/theme-blue.png" alt="">
+        <span class="tb-title" id="modal-title">信息</span>
+        <div class="win-btns"><button class="win-btn close" id="modal-x">×</button></div>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+</div>
+<script src="../js/common.js"></script>
+<script src="../js/playlist-window.js"></script>
+</body>
+</html>
