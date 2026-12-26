@@ -247,6 +247,8 @@ button { cursor: pointer; }
 .mode-btn { height: 19px; padding: 0 5px; font-size: 10px; white-space: nowrap; flex: 0 0 auto; }
 .vol-box { display: flex; align-items: center; gap: 4px; width: 74px; flex: 0 0 auto; }
 .vol-box .tt-slider { height: 8px; }
+/* 音量滑块向上 1px，与 8px 滑轨垂直居中 */
+.vol-box .tt-slider .thumb { top: -3px; }
 .vol-svg { width: 14px; height: 14px; fill: #1b4a85; cursor: pointer; flex: 0 0 auto; }
 .vol-svg.muted { fill: #a44; }
 .main-toggles {
