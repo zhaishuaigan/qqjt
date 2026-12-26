@@ -1,7 +1,7 @@
 {
   "name": "ttplayer-classic",
   "productName": "千千静听",
-  "version": "6.0.9",
+  "version": "6.0.10",
   "description": "千千静听经典皮肤复刻版音乐播放器 - 支持七彩主题、歌词秀、均衡器与音乐文件管理",
   "main": "main.js",
   "author": "TTPlayer Classic",

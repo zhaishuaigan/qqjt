@@ -140,9 +140,9 @@ async function generateMusicIcon(filePath) {
 async function readMeta(filePath) {
   const st = await fsp.stat(filePath);
   const ext = path.extname(filePath).toLowerCase();
-  const base = path.basename(filePath, ext);
+  const base = repairText(path.basename(filePath, ext));
   let info = {
-    path: filePath, name: path.basename(filePath), title: base, artist: '', album: '',
+    path: filePath, name: repairText(path.basename(filePath)), title: base, artist: '', album: '',
     duration: 0, bitrate: 0, sampleRate: 0, channels: 0,
     format: ext.replace('.', '').toUpperCase(), size: st.size, icon: ''
   };
@@ -150,9 +150,9 @@ async function readMeta(filePath) {
     const m = await mm.parseFile(filePath, { duration: true, skipCovers: true });
     const c = m.common || {}, f = m.format || {};
     info = Object.assign(info, {
-      title: c.title || base,
-      artist: Array.isArray(c.artists) && c.artists.length ? c.artists.join(', ') : (c.artist || ''),
-      album: c.album || '',
+      title: repairText(c.title) || base,
+      artist: repairText(Array.isArray(c.artists) && c.artists.length ? c.artists.join(', ') : (c.artist || '')),
+      album: repairText(c.album || ''),
       duration: Number(f.duration) || 0,
       bitrate: Math.round((f.bitrate || 0) / 1000),
       sampleRate: f.sampleRate || 0,
@@ -182,6 +182,36 @@ function decodeLrcBuffer(buf) {
   const decoded = buf.toString('utf8');
   if (!decoded.includes('\uFFFD')) return decoded;
   try { return iconv.decode(buf, 'gbk'); } catch { return decoded; }
+}
+
+// 修复 ID3v1 / 旧版标签中 GBK(或 UTF-8) 中文被按 ISO-8859-1/Latin-1 解码造成的乱码
+// 例：GBK "只要有你" 被误读为 "Ö»ÒªÓÐÄã"，此处按 latin1 还原原始字节再用正确编码重解
+const HAS_CJK = /[\u3400-\u9FFF\uF900-\uFAFF]/;
+function decodeGbkStrict(buf) {
+  let out = '', i = 0, cjk = 0;
+  while (i < buf.length) {
+    const b = buf[i];
+    if (b < 0x80) { out += String.fromCharCode(b); i++; continue; }
+    if (b < 0x81 || i + 1 >= buf.length) return null;
+    const b2 = buf[i + 1];
+    if (b2 < 0x80 || b2 === 0xFF) return null; // 第二字节须为高字节，避免把拉丁重音字符误判为汉字
+    let ch;
+    try { ch = iconv.decode(buf.slice(i, i + 2), 'gbk'); } catch { return null; }
+    if (ch.length !== 1 || ch.includes('\uFFFD') || !HAS_CJK.test(ch)) return null;
+    out += ch; cjk++; i += 2;
+  }
+  return cjk ? out : null;
+}
+function repairText(s) {
+  if (!s || typeof s !== 'string') return s;
+  if (!/[\u0080-\u00FF]/.test(s)) return s;   // 纯 ASCII，无乱码可能
+  if (/[^\u0000-\u00FF]/.test(s)) return s;   // 已含非 Latin-1 字符（正常中文等），不重复转换
+  const buf = Buffer.from(s, 'latin1');
+  try {
+    const utf8 = new TextDecoder('utf-8', { fatal: true }).decode(buf);
+    if (/[^\u0000-\u007F]/.test(utf8)) return utf8;
+  } catch {}
+  return decodeGbkStrict(buf) || s;
 }
 
 async function loadLyricsForCurrent() {
