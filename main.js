@@ -407,8 +407,12 @@ async function addFiles(paths, target = 'queue', autoplay = false) {
   }
   notifyLibraryChanged();
   broadcast('toast', `已导入 ${added} 首歌曲`);
-  if (autoplay && state.queue.length && state.currentIndex < 0) {
-    sendTo('main', 'player:command', { cmd: 'loadIndex', arg: 0, autoplay: true });
+  if (autoplay && state.queue.length) {
+    // 显式打开/添加音乐文件时，无论当前是否正在播放，立刻切到本次导入的第一首播放
+    const firstPath = metas.length ? metas[0].path : list[0];
+    let idx = firstPath ? state.queue.findIndex(x => x.path.toLowerCase() === firstPath.toLowerCase()) : -1;
+    if (idx < 0) idx = state.currentIndex < 0 ? 0 : -1;
+    if (idx >= 0) sendTo('main', 'player:command', { cmd: 'loadIndex', arg: idx, autoplay: true });
   }
   return metas;
 }

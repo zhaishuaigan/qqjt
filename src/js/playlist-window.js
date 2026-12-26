@@ -89,7 +89,7 @@
     if (!paths.length) return;
     TT.send('library:addFiles', {
       paths, target: S.listTab,
-      autoplay: S.listTab === 'playlist' && !(S.queue || []).length
+      autoplay: true
     });
   }
   async function addFolderAction() {
