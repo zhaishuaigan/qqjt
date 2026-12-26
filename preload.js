@@ -1,4 +1,4 @@
-const { contextBridge, ipcRenderer } = require('electron');
+const { contextBridge, ipcRenderer, webUtils } = require('electron');
 
 // Electron 45 沙盒预加载脚本不再提供 url 模块 shim，使用 Web 标准 API 生成 file:// URL
 const toFileUrl = p =>
@@ -23,6 +23,11 @@ contextBridge.exposeInMainWorld('tt', {
   iconCache: () => call('app:iconCache'),
   toUrl: p => toFileUrl(p),
   stat: p => call('fs:stat', p),
+  // Electron 45 起 File.path 已移除，拖放文件必须通过 webUtils.getPathForFile 获取真实路径
+  pathsForFiles: files => (files || []).map(f => {
+    try { return webUtils.getPathForFile(f) || f.path || ''; } catch { return f.path || ''; }
+  }).filter(Boolean),
+  dropToLibrary: (paths, target) => call('library:drop', paths, target),
   openFiles: opts => call('dialog:openFiles', opts),
   openFolder: () => call('dialog:openFolder'),
   scanFolder: dir => call('fs:scanFolder', dir),

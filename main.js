@@ -664,6 +664,23 @@ ipcMain.handle('fs:scanFolder', async (e, dir) => {
   for (const f of files) { try { res.push(await readMeta(f)); } catch {} }
   return res;
 });
+// 拖入播放列表 / 媒体库：音频按拖入顺序追加到列表结尾，不打断当前播放
+ipcMain.handle('library:drop', async (e, paths, target) => {
+  const audio = [], dirs = [];
+  for (const p of paths || []) {
+    try {
+      if ((await fsp.stat(p)).isDirectory()) dirs.push(p);
+      else if (AUDIO_EXTS.has(path.extname(p).toLowerCase())) audio.push(p);
+    } catch {}
+  }
+  for (const d of dirs) audio.push(...(await scanFolderRecursive(d)));
+  if (!audio.length) {
+    broadcast('toast', '未找到可导入的音频文件');
+    return 0;
+  }
+  const metas = await addFiles(audio, target === 'library' ? 'library' : 'queue', false);
+  return metas.length;
+});
 ipcMain.handle('fs:readLyrics', async (e, audioPath) => {
   const base = audioPath.replace(/\.[^.]+$/, '');
   for (const p of [`${base}.lrc`, `${base}.LRC`, `${base}.txt`, `${base}.lrc.txt`]) {

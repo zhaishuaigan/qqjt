@@ -3,6 +3,7 @@
   const S = TT.state;
   const listEl = TT.$('song-list');
   let selected = new Set();
+  let scrollAfterChange = false;
 
   function displayList() { return S.listTab === 'library' ? (S.library || []) : (S.queue || []); }
 
@@ -203,17 +204,36 @@
       if (item) showContextMenu(e, item);
     });
 
-    window.addEventListener('dragover', e => e.preventDefault());
+    // 拖入文件 / 文件夹：追加到当前列表结尾，不打断正在播放的歌曲
+    const root = TT.$('win-root');
+    let dragDepth = 0;
+    const isFileDrag = e => Array.from((e.dataTransfer && e.dataTransfer.types) || []).includes('Files');
+    const clearDrag = () => { dragDepth = 0; root.classList.remove('drag-over'); };
+    window.addEventListener('dragenter', e => {
+      if (!isFileDrag(e)) return;
+      e.preventDefault();
+      dragDepth++;
+      root.classList.add('drag-over');
+    });
+    window.addEventListener('dragover', e => {
+      if (!isFileDrag(e)) return;
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'copy';
+      root.classList.add('drag-over');
+    });
+    window.addEventListener('dragleave', e => {
+      if (!isFileDrag(e)) return;
+      dragDepth = Math.max(0, dragDepth - 1);
+      if (dragDepth === 0 || !e.relatedTarget) clearDrag();
+    });
     window.addEventListener('drop', async e => {
       e.preventDefault();
-      const files = Array.from(e.dataTransfer.files || []).map(f => f.path).filter(Boolean);
-      if (!files.length) return;
-      const dirs = [], audio = [];
-      for (const f of files) {
-        try { (await window.tt.stat(f)).isDirectory ? dirs.push(f) : audio.push(f); } catch { audio.push(f); }
-      }
-      if (audio.length) TT.send('library:addFiles', { paths: audio, target: S.listTab, autoplay: true });
-      for (const d of dirs) TT.send('library:addFolder', { dir: d, target: 'library' });
+      clearDrag();
+      const files = Array.from((e.dataTransfer && e.dataTransfer.files) || []);
+      const paths = window.tt.pathsForFiles(files);
+      if (!paths.length) return;
+      const added = await window.tt.dropToLibrary(paths, S.listTab);
+      if (added) scrollAfterChange = true;
     });
 
     document.addEventListener('keydown', e => {
@@ -238,6 +258,7 @@
       Object.assign(S, { queue: data.queue, library: data.library, folders: data.folders, listTab: data.listTab, sort: data.sort, filter: data.filter });
       if (TT.$('pl-search').value !== (S.filter || '')) TT.$('pl-search').value = S.filter || '';
       render();
+      if (scrollAfterChange) { scrollAfterChange = false; listEl.scrollTop = listEl.scrollHeight; }
     }
     else if (event === 'library:tab') { S.listTab = data; render(); }
     else if (event === 'player:tick') {

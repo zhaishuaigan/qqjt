@@ -336,6 +336,11 @@ button { cursor: pointer; }
   border: 1px solid #9db8d9;
   border-top: none;
 }
+#win-root.drag-over .song-list {
+  outline: 2px dashed var(--t-accent);
+  outline-offset: -2px;
+  background: var(--t-accent-soft);
+}
 .song-row {
   display: flex; align-items: center;
   height: 21px;
