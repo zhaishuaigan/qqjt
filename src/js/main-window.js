@@ -248,7 +248,6 @@
     applyState(initial);
     updateLcd();
     TT.$('btn-play').onclick = toggle;
-    TT.$('btn-pause').onclick = pause;
     TT.$('btn-stop').onclick = stop;
     TT.$('btn-prev').onclick = prev;
     TT.$('btn-next').onclick = () => next(true);
