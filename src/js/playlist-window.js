@@ -44,6 +44,14 @@
     });
     listEl.innerHTML = '';
     listEl.appendChild(frag);
+    if (!arr.length) {
+      const empty = document.createElement('div');
+      empty.className = 'list-empty';
+      empty.textContent = isLib
+        ? '媒体库为空，点击「添加音乐文件夹」导入本地歌曲'
+        : '播放列表为空，点击「添加」或拖入音频文件';
+      listEl.appendChild(empty);
+    }
 
     const all = displayList();
     const total = all.reduce((s, x) => s + (x.duration || 0), 0);

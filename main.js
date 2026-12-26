@@ -570,7 +570,7 @@ async function handleBusEvent(event, data, sender, ipcEvent) {
     }
     case 'library:sort': state.sort = { key: data.key, asc: data.asc }; saveState(); broadcast('library:changed', { queue: state.queue, library: state.library, folders: state.folders, listTab: state.listTab, sort: state.sort, filter: state.filter }); break;
     case 'library:filter': state.filter = data || ''; broadcast('library:changed', { queue: state.queue, library: state.library, folders: state.folders, listTab: state.listTab, sort: state.sort, filter: state.filter }); break;
-    case 'library:tab': state.listTab = data; saveState(); broadcast('library:tab', data, sender); break;
+    case 'library:tab': state.listTab = data; saveState(); broadcast('library:tab', data); break;
     case 'library:refresh': await refreshLibrary(); break;
     case 'library:removeFolder': {
       state.folders = state.folders.filter(x => x !== data);

@@ -388,6 +388,7 @@ button { cursor: pointer; }
   padding: 1px 5px; font-size: 10px; color: #1d467a;
 }
 .folder-chip b { cursor: pointer; color: #9c3340; font-weight: bold; }
+.list-empty { padding: 26px 12px; text-align: center; color: #6b86a8; font-size: 11px; }
 
 /* ---------- 歌词秀 ---------- */
 .lyrics-toolbar {
