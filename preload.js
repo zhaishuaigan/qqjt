@@ -1,5 +1,11 @@
 const { contextBridge, ipcRenderer } = require('electron');
-const { pathToFileURL } = require('url');
+
+// Electron 45 沙盒预加载脚本不再提供 url 模块 shim，使用 Web 标准 API 生成 file:// URL
+const toFileUrl = p =>
+  'file:///' + String(p).replace(/\\/g, '/').replace(/^\/+/, '')
+    .split('/')
+    .map((seg, i) => (i === 0 && /^[A-Za-z]:$/.test(seg)) ? seg : encodeURIComponent(seg))
+    .join('/');
 
 const call = (channel, ...args) => ipcRenderer.invoke(channel, ...args);
 const on = (channel, fn) => {
@@ -15,7 +21,7 @@ contextBridge.exposeInMainWorld('tt', {
   info: () => call('app:info'),
   argv: () => call('app:argv'),
   iconCache: () => call('app:iconCache'),
-  toUrl: p => pathToFileURL(p).href,
+  toUrl: p => toFileUrl(p),
   stat: p => call('fs:stat', p),
   openFiles: opts => call('dialog:openFiles', opts),
   openFolder: () => call('dialog:openFolder'),

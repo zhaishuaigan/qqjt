@@ -1,7 +1,7 @@
 {
   "name": "ttplayer-classic",
   "productName": "千千静听",
-  "version": "6.0.3",
+  "version": "6.0.4",
   "description": "千千静听经典皮肤复刻版音乐播放器 - 支持七彩主题、歌词秀、均衡器与音乐文件管理",
   "main": "main.js",
   "author": "TTPlayer Classic",
@@ -16,8 +16,8 @@
     "music-metadata": "7.14.0"
   },
   "devDependencies": {
-    "electron": "35.7.5",
-    "electron-builder": "26.0.12"
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
   },
   "build": {
     "appId": "com.ttplayer.classic",
@@ -41,7 +41,9 @@
       "target": [
         {
           "target": "nsis",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ],
       "icon": "build/icon.ico",
@@ -54,12 +56,17 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "千千静听",
-      "installerLanguages": ["zh_CN", "en_US"],
+      "installerLanguages": [
+        "zh_CN",
+        "en_US"
+      ],
       "language": "2052",
       "deleteAppDataOnUninstall": false,
       "include": "installer/associations.nsh"
     },
     "asar": true,
-    "asarUnpack": ["build/assets/**/*"]
+    "asarUnpack": [
+      "build/assets/**/*"
+    ]
   }
 }

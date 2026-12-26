@@ -34,6 +34,8 @@ npm start -- "D:/music/xxx.mp3"
 ```
 
 > 若终端继承了 `ELECTRON_RUN_AS_NODE=1`，Electron 会以纯 Node 模式启动而不显示窗口，此时需先清除该环境变量（Linux/macOS：`env -u ELECTRON_RUN_AS_NODE npm start`）。
+>
+> 当前基于 Electron 45（Chromium 156 / Node 24）。自 Electron 42 起 `npm install` 不再通过 postinstall 预下载二进制，首次运行 `npm start` / `npm run dist` 时会按需下载；国内网络可设置 `ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/`，或显式执行 `ELECTRON_MIRROR=... node node_modules/electron/install.js`。
 
 ## 构建与发布
 
