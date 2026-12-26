@@ -378,6 +378,28 @@ function notifyLibraryChanged() {
     listTab: state.listTab, sort: state.sort, filter: state.filter
   });
 }
+// 安装器按用户勾选写入注册表，启动时同步实际关联列表供「音乐文件管理」展示
+async function syncAssociationsFromRegistry() {
+  const exts = ['mp3', 'flac', 'wav', 'm4a', 'ogg', 'ape', 'lrc'];
+  const found = [];
+  for (const ext of exts) {
+    let out;
+    try {
+      out = await new Promise((resolve, reject) =>
+        execFile('reg.exe', ['query', `HKCU\\Software\\Classes\\.${ext}`, '/ve'], { windowsHide: true },
+          (err, stdout) => {
+            // reg query 找不到键时返回退出码 1（正常，表示未关联）；程序被禁用时才放弃同步
+            if (err && ['EPERM', 'ENOENT', 'EACCES'].includes(err.code)) reject(err);
+            else resolve(stdout || '');
+          }));
+    } catch { return; }
+    if (out && out.toLowerCase().includes(`ttplayerclassic.${ext}`)) found.push(ext);
+  }
+  state.associations = found;
+  saveState();
+  broadcast('settings:update', { associations: found });
+}
+
 async function openAudioDialog() {
   const { canceled, filePaths } = await dialog.showOpenDialog(windows.main, {
     title: '打开音乐文件',
@@ -619,6 +641,7 @@ if (!gotLock) {
     const argv = process.argv.slice(1).filter(a => !a.startsWith('-') && AUDIO_EXTS.has(path.extname(a).toLowerCase()));
     if (argv.length) addFiles(argv, 'queue', true);
     if (openFileQueue.length) { addFiles(openFileQueue, 'queue', true); openFileQueue = []; }
+    syncAssociationsFromRegistry().catch(() => {});
   });
 }
 
